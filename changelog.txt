@@ -4,4 +4,3 @@ Melee Mode for Cav 1.1.0
   loader takes the winmm.dll slot it used to fill, so it sits alongside any number of other DLL mods. Mod Manager 1.8.0
   moves it over on this update with nothing to do on your part.
 - Installing by hand: extract the zip into your War of Rights folder; the loader's winmm.dll replaces the old one.
-- Tells a sword by its weapon type, which is steadier than its item name.

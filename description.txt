@@ -6,4 +6,4 @@ On horseback your sword stays shouldered: left click won't swing it, so you can 
 
 It only changes your own controls, and only for a sword on horseback: pistols, carbines and everything on foot work as before. There are no settings.
 
-Install it like any mod through the Mod Manager, or drop winmm.dll into War of Rights\bin\win_x64. It works on its own and alongside the other mods. It finds what it needs in the game each time the game starts, so most game updates don't break it; if one does, it turns itself off until it's updated.
+Install it like any mod through the Mod Manager, or extract the zip into your War of Rights folder: it puts MeleeModeForCav.dll in bin\win_x64\mods, with the WoR Mod Loader (winmm.dll) that loads it. It works on its own and alongside the other mods. It finds what it needs in the game each time the game starts, so most game updates don't break it; if one does, it turns itself off until it's updated.

@@ -9,29 +9,30 @@ $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 
 $Repo = 'JVS1328/WoR-MeleeModeForCav-releases'
-$Dll  = Join-Path $PSScriptRoot '..\WoR-SwordGuard\bin\winmm.dll'
+$Dll  = Join-Path $PSScriptRoot '..\WoR-MeleeModeForCav\bin\MeleeModeForCav.dll'
 $changelog = Join-Path $PSScriptRoot 'changelog.txt'
 
 if ($Version -notmatch '^\d+\.\d+\.\d+$') { throw "Version must look like 1.0.1 (got '$Version')." }
 $Tag = "v$Version"
-if (-not (Test-Path $Dll)) { throw "Missing $Dll. Build it in ..\WoR-SwordGuard first (.\build.bat)." }
+if (-not (Test-Path $Dll)) { throw "Missing $Dll. Build it in ..\WoR-MeleeModeForCav first (.\build.bat)." }
 
 # Steam's manifest sits four folders up: Modding\<this repo> -> War of Rights -> common -> steamapps
 $manifest = Join-Path $PSScriptRoot '..\..\..\..\appmanifest_424030.acf'
 $build = [regex]::Match((Get-Content $manifest -Raw), '"buildid"\s+"(\d+)"').Groups[1].Value
 if (-not $build) { throw "Couldn't read the game build id from $manifest." }
 
+$name = Split-Path $Dll -Leaf  # the file the manager installs into bin\win_x64\mods
 $size = (Get-Item $Dll).Length
 $hash = (Get-FileHash $Dll -Algorithm SHA256).Hash.ToLower()
 $notes = Get-Content $changelog -Raw -ErrorAction SilentlyContinue
 if (-not $notes -or $notes -match 'WRITE WHAT CHANGED') { throw "Write this version's changes in changelog.txt first." }
 
-Write-Host "Melee Mode for Cav $Tag  |  winmm.dll $([math]::Round($size/1KB)) KB  |  game build $build"
+Write-Host "Melee Mode for Cav $Tag  |  $name $([math]::Round($size/1KB)) KB  |  game build $build"
 if ($DryRun) { Write-Host 'Dry run: nothing uploaded.'; return }
 
 # No BOM: the manager reads the first line as "version <tag>" and Windows PowerShell's utf8 adds one.
 $utf8 = New-Object System.Text.UTF8Encoding $false
-[IO.File]::WriteAllText((Join-Path $PSScriptRoot 'manifest.txt'), "version $Tag`nwinmm.dll $size $hash $Tag`n", $utf8)
+[IO.File]::WriteAllText((Join-Path $PSScriptRoot 'manifest.txt'), "version $Tag`n$name $size $hash $Tag`n", $utf8)
 [IO.File]::WriteAllText((Join-Path $PSScriptRoot 'gamebuild.txt'), "$build`n", $utf8)
 
 $ErrorActionPreference = 'Continue' # native stderr would trip Stop in Windows PowerShell; check $LASTEXITCODE

@@ -1,6 +1,7 @@
-Melee Mode for Cav 1.0.0
+Melee Mode for Cav 1.1.0
 
-- On horseback a sword stays shouldered: left click doesn't swing it until you press the melee key (V).
-- V again shoulders it. Drawing a sword or switching weapons starts shouldered.
-- The bottom right of the screen shows Melee Mode or Shoulder Arms, as on foot.
-- Pistols, carbines and everything on foot are unchanged.
+- Melee Mode for Cav now loads through the WoR Mod Loader: it's MeleeModeForCav.dll in bin\win_x64\mods, and the
+  loader takes the winmm.dll slot it used to fill, so it sits alongside any number of other DLL mods. Mod Manager 1.8.0
+  moves it over on this update with nothing to do on your part.
+- Installing by hand: extract the zip into your War of Rights folder; the loader's winmm.dll replaces the old one.
+- Tells a sword by its weapon type, which is steadier than its item name.

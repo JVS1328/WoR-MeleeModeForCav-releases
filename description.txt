@@ -1,3 +1,5 @@
+https://www.nexusmods.com/warofrights/mods/18
+
 Melee Mode for Cav gives the cavalry sword a melee mode, like the bayonet and sword have on foot.
 
 On horseback your sword stays shouldered: left click won't swing it, so you can point, place lines as an officer, or click back into the game without hitting the man next to you. Press your melee key (V) to draw it into melee mode and swing as normal; press V again to shoulder it. The bottom right of your screen shows Melee Mode or Shoulder Arms, just as it does on foot.

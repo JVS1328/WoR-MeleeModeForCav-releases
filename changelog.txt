@@ -1,0 +1,6 @@
+Melee Mode for Cav 1.0.0
+
+- On horseback a sword stays shouldered: left click doesn't swing it until you press the melee key (V).
+- V again shoulders it. Drawing a sword or switching weapons starts shouldered.
+- The bottom right of the screen shows Melee Mode or Shoulder Arms, as on foot.
+- Pistols, carbines and everything on foot are unchanged.
